@@ -1,11 +1,17 @@
+import { createFileRoute } from "@tanstack/react-router";
 import { ProgressChart } from "@/components/dashboard/progress-chart";
 import { StartLearning } from "@/components/dashboard/start-learning";
 import { StatsCards } from "@/components/dashboard/stats-cards";
 import { UnitsGrid } from "@/components/units/units-grid";
-import { createFileRoute } from "@tanstack/react-router";
+import { testDB } from "@/utils/db-test.functions";
 
 export const Route = createFileRoute("/(dashboard)/")({
 	component: RouteComponent,
+	loader: async () => {
+		const result = await testDB();
+		console.log(result);
+		return result;
+	},
 });
 
 function RouteComponent() {
